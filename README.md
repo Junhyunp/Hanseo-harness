@@ -114,7 +114,7 @@ VS Code 왼쪽의 `solution/output/report.md`를 열어 미리보기를 선택�
 Google Scholar는 프로그램이 직접 접속하면 봇 차단(CAPTCHA)이 걸립니다. 그래서 검색 결과를 JSON으로 대신 받아 주는 **SerpApi**를 사용합니다. 무료 계정의 월간 검색 횟수 안에서 실습할 수 있습니다.
 
 1. [serpapi.com](https://serpapi.com)에서 무료로 가입하고 이메일 인증을 마칩니다.
-2. 대시보드의 **Your Private API Key**를 복사합니다.
+2. 대시보드의 **Your Private API Key**를 복사합니다. 키는 **64자리 영문·숫자**입니다. 이름이 비슷한 다른 검색 API 서비스(예: SearchApi)의 키는 동작하지 않으니 주소가 `serpapi.com`인지 확인합니다.
 3. 실행할 터미널에 키를 설정합니다. 이 설정은 그 터미널 창에만 유지됩니다.
 4. `config.toml`에서 `mode = "live"`, `live_source = "scholar"`, 사용할 `provider`를 확인합니다. 요약 단계는 실제 모델을 호출하므로 위 표의 모델 API 키도 함께 설정합니다.
 
@@ -134,4 +134,15 @@ export OPENAI_API_KEY="모델_API_키"
 .venv/bin/python solution/main.py "drone object tracking"
 ```
 
-검색 결과 중 **바로 내려받을 수 있는 PDF 링크가 있는 논문만** 수집하며, 원문은 `downloads/scholar/`에 저장됩니다. 일부 출판사 사이트는 프로그램의 다운로드를 막습니다(HTTP 403 또는 로그인 페이지). 그런 논문은 보고서의 **처리 실패**에 사유와 함께 기록되고 나머지 논문은 계속 처리됩니다. 같은 검색어는 하루 동안 저장된 검색 결과를 다시 사용하므로 무료 검색 횟수가 줄지 않습니다. API 키는 화면 공유나 파일에 남기지 않습니다.
+**추천 검색어**: `"predictive maintenance"` (상위 논문 2편 모두 내려받기 가능), `"drone object tracking"`.
+
+검색 결과 중 **바로 내려받을 수 있는 PDF 링크가 있는 논문만** 수집하며, 원문은 `downloads/scholar/`에 저장됩니다. 프로그램의 다운로드를 막는 사이트(ResearchGate, ScienceDirect, MDPI, IEEE Xplore)의 PDF 링크는 검색 단계에서 건너뜁니다. 그 밖의 사이트가 다운로드를 막으면(HTTP 403 또는 로그인 페이지) 그 논문은 보고서의 **처리 실패**에 사유와 함께 기록되고 나머지 논문은 계속 처리됩니다.
+
+실제 논문 PDF에서 모델이 고른 인용 중 원문과 맞지 않는 항목은 **그 항목만 제외**되고, 터미널에 `근거 확인 실패로 제외 N건`이 표시됩니다. 보고서에 남은 요약도 숫자와 단위가 원문과 같은지 PDF 쪽 링크를 열어 직접 확인합니다.
+
+Windows에서 `SSL 인증서 확인 실패`가 나오면 PowerShell에서 아래 명령을 한 번 실행한 뒤 다시 시도합니다. Windows가 필요한 루트 인증서를 내려받습니다.
+
+```powershell
+curl.exe -sI https://arxiv.org
+```
+ 같은 검색어는 하루 동안 저장된 검색 결과를 다시 사용하므로 무료 검색 횟수가 줄지 않습니다. API 키는 화면 공유나 파일에 남기지 않습니다.

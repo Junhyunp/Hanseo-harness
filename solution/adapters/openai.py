@@ -6,7 +6,7 @@ def generate(pages, cfg):
     model, key, instructions, source = request_parts(pages, cfg, "OPENAI_API_KEY")
     response = post_json(
         "https://api.openai.com/v1/responses", {"Authorization": f"Bearer {key}"},
-        {"model": model, "instructions": instructions, "input": source,
+        {"model": model, "instructions": instructions, "input": "Source pages (JSON):\n" + source,
          "text": {"format": {"type": "json_object"}}, "max_output_tokens": 4096,
          "store": False}, "openai")
     if response.get("status") != "completed":

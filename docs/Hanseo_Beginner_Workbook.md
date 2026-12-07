@@ -218,7 +218,7 @@ python check.py 4
 1. 연습 모드이면 practice를 선택합니다. live 모드에서는 설정에 적힌 openai, gemini, claude 중 하나를 선택합니다.
 2. 이름을 열쇠로 사용해 사전에서 실제 호출할 함수를 얻습니다.
 3. 선택된 함수에 같은 pages와 cfg를 전달합니다. 실제 공급자의 요청 형식 차이는 각 어댑터 안에서 처리합니다.
-4. 응답 구조를 검사하고, 명시한 쪽에 인용 구절이 있는지 확인한 항목을 반환합니다. 한글 요약의 의미까지 맞는지는 원문과 다시 대조합니다.
+4. 응답 구조를 검사하고, 명시한 쪽에 인용 구절이 있는지 확인한 항목을 반환합니다. 인용이 원문과 맞지 않는 항목은 제외하고 `근거 확인 실패로 제외 N건`을 터미널에 남깁니다. 남은 항목이 하나도 없으면 오류로 알립니다. 한글 요약의 의미까지 맞는지는 원문과 다시 대조합니다.
 
 ### 저장 후 확인
 
@@ -654,7 +654,7 @@ VS Code에서 `provider.py`을 새로 생성합니다. 전체를 구현할 때�
 1. 연습 모드이면 practice를 선택합니다. live 모드에서는 설정에 적힌 openai, gemini, claude 중 하나를 선택합니다.
 2. 이름을 열쇠로 사용해 사전에서 실제 호출할 함수를 얻습니다.
 3. 선택된 함수에 같은 pages와 cfg를 전달합니다. 실제 공급자의 요청 형식 차이는 각 어댑터 안에서 처리합니다.
-4. 응답 구조를 검사하고, 명시한 쪽에 인용 구절이 있는지 확인한 항목을 반환합니다. 한글 요약의 의미까지 맞는지는 원문과 다시 대조합니다.
+4. 응답 구조를 검사하고, 명시한 쪽에 인용 구절이 있는지 확인한 항목을 반환합니다. 인용이 원문과 맞지 않는 항목은 제외하고 `근거 확인 실패로 제외 N건`을 터미널에 남깁니다. 남은 항목이 하나도 없으면 오류로 알립니다. 한글 요약의 의미까지 맞는지는 원문과 다시 대조합니다.
 
 ### 저장 후 실행
 
@@ -1027,14 +1027,14 @@ openai, gemini, claude로 provider를 한 줄씩 바꾸고 매번 같은 검색�
 
 **공개 웹에서 수집**　live 모드에서 live_source를 arxiv로 바꾸면 arXiv 검색 → 실제 PDF 다운로드 → 모델 요약으로 연결됩니다. 네트워크와 선택한 제공사의 키가 필요합니다. 실습의 요청량은 max_papers와 max_chunks로 조절합니다.
 
-**Google Scholar에서 수집**　live_source를 scholar로 두면 SerpApi의 google_scholar 검색 → PDF 링크가 있는 결과만 선택 → 원문 다운로드 → 모델 요약으로 연결됩니다. Google Scholar는 프로그램의 직접 접속을 봇으로 보고 차단하므로, 검색 결과를 JSON으로 대신 받아 주는 SerpApi를 씁니다. serpapi.com에서 무료로 가입하고 대시보드의 API Key를 복사해 같은 터미널에 설정합니다. 요약 단계에 쓸 모델 API 키도 함께 필요합니다.
+**Google Scholar에서 수집**　live_source를 scholar로 두면 SerpApi의 google_scholar 검색 → PDF 링크가 있는 결과만 선택 → 원문 다운로드 → 모델 요약으로 연결됩니다. Google Scholar는 프로그램의 직접 접속을 봇으로 보고 차단하므로, 검색 결과를 JSON으로 대신 받아 주는 SerpApi를 씁니다. serpapi.com에서 무료로 가입하고 대시보드의 64자리 API Key를 복사해 같은 터미널에 설정합니다. 이름이 비슷한 다른 검색 API 서비스의 키는 동작하지 않습니다. 요약 단계에 쓸 모델 API 키도 함께 필요합니다.
 
 ```powershell
 $env:SERPAPI_API_KEY = "복사한_키"
 python main.py "drone object tracking"
 ```
 
-내려받은 원문은 downloads/scholar에 저장됩니다. 출판사가 다운로드를 막은 논문(HTTP 403, 로그인 페이지)은 보고서의 처리 실패에 사유와 함께 남고 나머지 논문은 계속 처리됩니다.
+추천 검색어는 "predictive maintenance"와 "drone object tracking"입니다. 내려받은 원문은 downloads/scholar에 저장됩니다. 다운로드를 막는 사이트(ResearchGate, ScienceDirect, MDPI, IEEE Xplore)의 링크는 검색 단계에서 건너뛰고, 그 밖에 다운로드가 막힌 논문(HTTP 403, 로그인 페이지)은 보고서의 처리 실패에 사유와 함께 남고 나머지 논문은 계속 처리됩니다. 인용이 원문과 맞지 않는 요약 항목은 제외되고 터미널에 제외 건수가 표시됩니다. Windows에서 SSL 인증서 확인 실패가 나오면 PowerShell에서 curl.exe -sI https://arxiv.org 를 한 번 실행한 뒤 다시 시도합니다.
 
 ## 부록  ·  adapters/openai.py
 
@@ -1057,7 +1057,7 @@ def generate(pages, cfg):
     model, key, instructions, source = request_parts(pages, cfg, "OPENAI_API_KEY")
     response = post_json(
         "https://api.openai.com/v1/responses", {"Authorization": f"Bearer {key}"},
-        {"model": model, "instructions": instructions, "input": source,
+        {"model": model, "instructions": instructions, "input": "Source pages (JSON):\n" + source,
          "text": {"format": {"type": "json_object"}}, "max_output_tokens": 4096,
          "store": False}, "openai")
     if response.get("status") != "completed":
