@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+**/downloads/
+**/output/
+
+# Instructor & internal workflow directories (local only)
+.guide/
+.reference/
+.design/
+.report/

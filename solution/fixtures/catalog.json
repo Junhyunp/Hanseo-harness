@@ -1,0 +1,77 @@
+[
+  {
+    "id": "tracking-motion",
+    "title": "Drone Object Tracking with Motion Cues",
+    "keywords": "drone object tracking vehicle occlusion uav",
+    "findings": [
+      {
+        "kind": "목적",
+        "page": 1,
+        "quote": "This study tests whether motion cues help recover vehicle tracks after short occlusions.",
+        "text": "차량이 잠시 가려진 뒤 움직임 단서가 추적 복구에 도움이 되는지 살폈다."
+      },
+      {
+        "kind": "방법",
+        "page": 1,
+        "quote": "The tracker predicts the next vehicle position from the last four frames.",
+        "text": "직전 네 프레임을 사용해 다음 차량 위치를 예측했다."
+      },
+      {
+        "kind": "결과",
+        "page": 2,
+        "quote": "The motion-aware tracker recovered 18 of 24 interrupted tracks.",
+        "text": "움직임 단서를 사용한 추적기가 끊긴 추적 24건 중 18건을 복구했다."
+      }
+    ]
+  },
+  {
+    "id": "tracking-colour",
+    "title": "Drone Object Tracking under Changing Light",
+    "keywords": "drone object tracking image lighting uav",
+    "findings": [
+      {
+        "kind": "목적",
+        "page": 1,
+        "quote": "The experiment examines whether changing light affects object tracking from a drone.",
+        "text": "드론 촬영 중 조명 변화가 객체 추적에 미치는 영향을 살폈다."
+      },
+      {
+        "kind": "방법",
+        "page": 1,
+        "quote": "The same route was filmed once in shade and once in direct light.",
+        "text": "같은 경로를 그늘과 직사광선 조건에서 각각 한 번 촬영했다."
+      },
+      {
+        "kind": "결과",
+        "page": 2,
+        "quote": "The tracker retained 14 of 20 objects in shade and 11 of 20 objects in direct light.",
+        "text": "추적기는 그늘에서 20개 중 14개, 직사광선에서 20개 중 11개 객체를 유지했다."
+      }
+    ]
+  },
+  {
+    "id": "bearing-alert",
+    "title": "Predictive Maintenance from Bearing Vibration",
+    "keywords": "predictive maintenance sensor bearing vibration",
+    "findings": [
+      {
+        "kind": "목적",
+        "page": 1,
+        "quote": "The study explores early warning from vibration signals on a small bearing rig.",
+        "text": "소형 베어링 실험장치의 진동 신호를 활용한 조기 경보를 검토했다."
+      },
+      {
+        "kind": "방법",
+        "page": 1,
+        "quote": "A moving average was computed for each vibration window before thresholding.",
+        "text": "진동 구간마다 이동평균을 계산한 뒤 임계값을 적용했다."
+      },
+      {
+        "kind": "결과",
+        "page": 2,
+        "quote": "The alert activated in 7 of 10 simulated fault runs.",
+        "text": "모의 고장 실험 10회 중 7회에서 경보가 작동했다."
+      }
+    ]
+  }
+]
